@@ -68,7 +68,7 @@ Percentages: the relative change in each of the 21 pairs (same snapshot, same se
 
 ![Test results](docs/img/test_results.png)
 
-- Sign test over snapshots: against ATCS, F3d wins on tardy lots, moves and move wait on all 7 snapshots (p = 0.016); lots done is 5 wins and 2 losses, not significant.
+- On every one of the 7 test snapshots, F3d beats ATCS on tardy lots, moves and move wait (sign test p = 0.016, significant); lots done is better on 5 snapshots and worse on 2, not significant.
 - Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23 % fewer of those than ATCS and 65 % fewer than the Nexperia approximation (compared on means, since some pairs have zero).
 - Three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d.
 - Every simulated schedule is checked by an exact validator (no machine overlap, no reticle on two scanners at once, enough transfer time).
