@@ -19,6 +19,22 @@ flowchart TD
 - **Planning layer**: simulated annealing (SA) assigns each lot and reticle to a scanner, keeping reticle moves low. Each move is charged as 20 minutes of lost scanner time (chosen on the dev data from 0, 2, 5, 10, 20 and 40 minutes).
 - **Dispatching layer**: a scanner only runs lots the plan gave it. A new lot outside the plan may run only where its reticle and pod already are. The exception is a lot due within 2 hours whose reticle is idle.
 
+### Planning objective
+
+SA searches the lot order and machine assignment that minimise:
+
+```
+cost = 0.5 × (1 − PE) + 0.5 × tardiness + λ × moves
+```
+
+| Term | Meaning |
+|---|---|
+| PE | productive efficiency: share of scanner time in the next 1.5 h spent on useful processing (as defined in the Nexperia paper) |
+| tardiness | mean tardy hours per wafer, plus the share of lots that will be late |
+| λ | one move costs as much as 20 minutes of scanner output |
+
+The first two terms and the 0.5 weights follow the Nexperia paper's objective; the move term is added in this project.
+
 ### Dispatching rule
 
 Among the lots a scanner may run, it picks the highest score. The formula was evolved by genetic programming (GP) on the dev data:
