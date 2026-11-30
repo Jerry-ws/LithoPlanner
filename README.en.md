@@ -10,7 +10,7 @@ Lithography is the bottleneck of a wafer fab. A lot can only start when it has a
 
 ```mermaid
 flowchart LR
-    A[WIP snapshot + new lots<br/>machine downs] --> B[Planning: SA<br/>every 2 h and after a down]
+    A[WIP snapshot<br/>+ new lots<br/>+ machine downs] --> B[Planning: SA<br/>every 2 h and after a down]
     B -- lot and reticle<br/>to scanner --> C[Dispatching: GP rule<br/>when a scanner frees up]
     C -- next lot --> D[Scanner starts]
     D -- actual end times --> B
