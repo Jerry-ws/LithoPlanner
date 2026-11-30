@@ -10,8 +10,8 @@ Lithography is the bottleneck of a wafer fab. A lot can only start when it has a
 
 ```mermaid
 flowchart TD
-    A["WIP snapshot + new lots + machine downs"] --> B["<b>Planning: simulated annealing (SA)</b><br/>every 2 h: which scanner each lot and reticle goes to"]
-    B --> C["<b>Dispatching: GP rule</b><br/>when a scanner frees up: which lot runs next"]
+    A["WIP snapshot<br/>new lots, downs"] --> B["<b>Planning: SA</b><br/>every 2 h<br/>assign to scanners"]
+    B --> C["<b>Dispatching: GP</b><br/>scanner frees up<br/>pick next lot"]
     C --> D["Scanner starts"]
     D -. actual end times .-> B
 ```
