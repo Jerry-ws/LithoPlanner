@@ -1,7 +1,7 @@
 """Rolling multi-day simulation runner (amendment 3).
 
-    python lithoplanner/run_sim2.py --set dev  --seeds 101 --out results_v3/sim2_dev.csv
-    python lithoplanner/run_sim2.py --set test --seeds 201 202 --out results_v3/sim2_test.csv
+    python lithoplanner/run_sim2.py --set dev  --seeds 101 --out results/sim2_dev.csv
+    python lithoplanner/run_sim2.py --set test --seeds 201 202 --out results/sim2_test.csv
     python lithoplanner/run_sim2.py ... --policies resched-RT --rt '{"c_min": 10}' --tag c10
 
 One process pool per (instance, seed) so the workers know that scenario's arrival lots.
@@ -61,7 +61,7 @@ def main():
         w.writeheader()
     rt, spec = json.loads(a.rt), json.loads(a.arrival)
     for name in names:
-        path = (ROOT / 'lithoplanner/results_v3/genfac' / f'{name}.pkl' if name.startswith('GEN')
+        path = (ROOT / 'lithoplanner/results/genfac' / f'{name}.pkl' if name.startswith('GEN')
                 else DATA / f'{name}.xlsx')
         for seed in a.seeds:
             inst = load(path, CACHE)

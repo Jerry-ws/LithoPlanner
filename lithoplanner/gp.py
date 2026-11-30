@@ -16,7 +16,7 @@ Fitness (lower is better), on dev seed 101 x the 3 dev snapshots, relative to th
 same-scenario references:
    - (lots / lots_atcs - 1) + (tardy / tardy_atcs - 1) + (wtard / wtard_atcs - 1)
    + 0.5 (transfers / transfers_nexperia - 1) + 0.5 (wait / wait_nexperia - 1)
-v2: the wafer-weighted tardiness term was added after v1 (results_v3/gp_v1_rejected)
+v2: the wafer-weighted tardiness term was added after v1 (results/gp_v1_rejected)
 evolved a rule that pushes already-overdue lots to the back (they count as tardy anyway),
 which improves the tardy-lot count while starving old lots.
 Evaluation cap: a fitness simulation longer than 150 s wall (normal: 20-40 s) is aborted and
@@ -26,7 +26,7 @@ dev seeds 102 and 103; the one with the best mean fitness there is kept (guards 
 over-fitting the evolution seed). Test snapshots are never used.
 
 Usage:
-    python lithoplanner/gp.py evolve      # budget-capped, results_v3/gp/
+    python lithoplanner/gp.py evolve      # budget-capped, results/gp/
     python lithoplanner/gp.py select
 """
 from __future__ import annotations
@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT))
 TERMS = ['P', 'EFF', 'SLACK', 'SETUP', 'MOVES', 'HAND', 'WAIT', 'CONG', 'CR', '0.5', '1', '2']
 FUNCS = {'add': 2, 'sub': 2, 'mul': 2, 'pdiv': 2, 'max': 2, 'min': 2}
 MAX_DEPTH = 5
-OUT = ROOT / 'lithoplanner/results_v3/gp'
+OUT = ROOT / 'lithoplanner/results/gp'
 POP, GENS, TOUR, PX, PM, ELITE = 48, 20, 3, 0.8, 0.2, 2
 BUDGET_H = 3.0
 DEV = ['Instance_02_305jobs', 'Instance_05_417jobs', 'Instance_08_625jobs']
@@ -142,7 +142,7 @@ def _fit_one(args):
     from lithoplanner.core import load
     import csv
     refs = {}
-    rows = list(csv.DictReader((ROOT / 'lithoplanner/results_v3/sim2_dev.csv').open(encoding='utf-8')))
+    rows = list(csv.DictReader((ROOT / 'lithoplanner/results/sim2_dev.csv').open(encoding='utf-8')))
     for r in rows:
         refs[(r['instance'], int(r['seed']), r['policy'])] = r
     data = ROOT / 'external/lithography_instances/10_real_world_instances'

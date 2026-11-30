@@ -1,8 +1,8 @@
 """Final-test analysis (amendment 4). Run only after the test grid has finished.
 
-    python lithoplanner/analyze_test4.py results_v3/sim2_test4.csv --md results_v3/test4_summary.md
+    python lithoplanner/analyze_test4.py results/sim2_test4.csv --md results/test4_summary.md
 
-Reports, for the primary candidate (from results_v3/final_selection.json) and for hyb5:
+Reports, for the primary candidate (from results/final_selection.json) and for hyb5:
  1. amendment-4 final criterion: 4 core KPIs vs every opponent, strict (0 %) and 1 % margin,
     pair-level exact sign test (21 snapshot x seed pairs) and snapshot-level sign test on
     seed means (7 independent units; smallest possible two-sided p = 0.0156);
@@ -56,7 +56,7 @@ def main():
     if a.focals:
         focals = a.focals
     else:
-        sel = json.loads((ROOT / 'lithoplanner/results_v3/final_selection.json').read_text(encoding='utf-8'))
+        sel = json.loads((ROOT / 'lithoplanner/results/final_selection.json').read_text(encoding='utf-8'))
         focals = [LABEL[sel['primary']]] + ([LABEL[sel['secondary']]] if sel.get('secondary') else [])
         if LABEL['hyb5'] not in focals:
             focals.append(LABEL['hyb5'])

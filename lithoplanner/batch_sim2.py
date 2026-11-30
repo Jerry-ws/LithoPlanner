@@ -2,7 +2,7 @@
 which fits the 16-thread / 16 GB PC). Each run writes its own part CSV; `merge` joins them.
 
     python lithoplanner/batch_sim2.py dev-pareto            # amendment-3 dev screen
-    python lithoplanner/batch_sim2.py merge results_v3/parts_dev results_v3/sim2_dev.csv
+    python lithoplanner/batch_sim2.py merge results/parts_dev results/sim2_dev.csv
 """
 import csv
 import json
@@ -97,22 +97,22 @@ if __name__ == '__main__':
     L = ROOT / 'lithoplanner'
     if cmd == 'dev-pareto':
         run_grid(jobs_for(PROTO['dev_instances'], [101], [], RT_DYN) +
-                 jobs_for(PROTO['dev_instances'], [101, 102, 103], BASE, RT_GRID), L / 'results_v3/parts_dev')
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+                 jobs_for(PROTO['dev_instances'], [101, 102, 103], BASE, RT_GRID), L / 'results/parts_dev')
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'dev-r3':
-        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], RT_R3), L / 'results_v3/parts_dev')
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], RT_R3), L / 'results/parts_dev')
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'dev-atcsr':
         grid = {'k05': dict(k_tr=0.5), 'k1': dict(k_tr=1.0), 'k2': dict(k_tr=2.0), 'k4': dict(k_tr=4.0),
                 'k1_w1': dict(k_tr=1.0, k_wait=1.0), 'k2_w1': dict(k_tr=2.0, k_wait=1.0)}
         jobs = [(i, sd, 'atcsr', json.dumps(o), t) for sd in [101, 102, 103] for i in PROTO['dev_instances']
                 for t, o in grid.items()]
-        run_grid(jobs, L / 'results_v3/parts_dev', parallel=int(sys.argv[2]) if len(sys.argv) > 2 else 1)
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs, L / 'results/parts_dev', parallel=int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'dev-hybrid':
         grid = {'hyb_k1': dict(c_min=20, exec='atcsr', k_tr=1.0), 'hyb_k2': dict(c_min=20, exec='atcsr', k_tr=2.0)}
-        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], grid), L / 'results_v3/parts_dev')
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], grid), L / 'results/parts_dev')
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'test-final':
         # amendment 3 test: run ONCE after the final configuration is committed in protocol.json
         a3 = PROTO['amendment_3']['final']
@@ -120,31 +120,31 @@ if __name__ == '__main__':
         jobs = jobs_for(PROTO['test_instances'], a3['test_seeds'], BASE, grid)
         jobs += [(i, sd, 'atcsr', json.dumps(a3['backup']), 'backup') for sd in a3['test_seeds']
                  for i in PROTO['test_instances']]
-        run_grid(jobs, L / 'results_v3/parts_test')
-        merge(L / 'results_v3/parts_test', L / 'results_v3/sim2_test.csv')
+        run_grid(jobs, L / 'results/parts_test')
+        merge(L / 'results/parts_test', L / 'results/sim2_test.csv')
     elif cmd == 'quick':
         # fast iteration: seed 101 x 3 dev snapshots, one or more RT configs given as JSON {tag: options}
         grid = json.loads(sys.argv[2])
         jobs = jobs_for(PROTO['dev_instances'], [101], [], grid)
         for pair in (json.loads(sys.argv[3]) if len(sys.argv) > 3 else []):   # extra [instance, seed] pairs
             jobs += jobs_for([pair[0]], [pair[1]], [], grid)
-        run_grid(jobs, L / 'results_v3/parts_dev')
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs, L / 'results/parts_dev')
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'full':
         # confirmation on all 9 dev pairs for configs that passed the quick check
         grid = json.loads(sys.argv[2])
-        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], grid), L / 'results_v3/parts_dev')
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs_for(PROTO['dev_instances'], [101, 102, 103], [], grid), L / 'results/parts_dev')
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd == 'quick-pol':
         # fast iteration for non-RT policies: [[policy, tag, options], ...] on seed 101 x 3 dev snapshots
         specs = json.loads(sys.argv[2])
         seeds = json.loads(sys.argv[3]) if len(sys.argv) > 3 else [101]
         jobs = [(i, sd, pol, json.dumps(o), tag) for sd in seeds for i in PROTO['dev_instances'] for pol, tag, o in specs]
-        run_grid(jobs, L / 'results_v3/parts_dev', parallel=6)
-        merge(L / 'results_v3/parts_dev', L / 'results_v3/sim2_dev.csv')
+        run_grid(jobs, L / 'results/parts_dev', parallel=6)
+        merge(L / 'results/parts_dev', L / 'results/sim2_dev.csv')
     elif cmd in ('validate', 'validate-gen'):
         # amendment 4, plan A (see protocol.json amendment_4.plan_A)
-        sel = json.loads((L / 'results_v3/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
+        sel = json.loads((L / 'results/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
         H5 = {"c_min": 20, "exec": "atcsr", "k_tr": 2.0, "hard": True, "stay": True, "wait_off_min": 10,
               "urgent_h": 2, "urgent_idle_only": True}
         A4 = PROTO['amendment_4']
@@ -168,14 +168,14 @@ if __name__ == '__main__':
             run_grid(timed, outdir, parallel=3)          # wall-clock budgets: low load
             run_grid(rules, outdir, parallel=6)
 
-        elim_file = L / 'results_v3/val_elimination.json'
+        elim_file = L / 'results/val_elimination.json'
         if cmd == 'validate':
-            out = L / 'results_v3/parts_val'
+            out = L / 'results/parts_val'
             insts = PROTO['dev_instances']
             cands = ['hyb5', 'F3_gp', 'gp_rule', 'F1_B20', 'hyb6_e1', 'F4']
             grid_for([(i, 104) for i in insts], cands, out)            # stage 1: first 3 pairs
-            merge(out, L / 'results_v3/sim2_val.csv')
-            rows = list(csv.DictReader((L / 'results_v3/sim2_val.csv').open(encoding='utf-8')))
+            merge(out, L / 'results/sim2_val.csv')
+            rows = list(csv.DictReader((L / 'results/sim2_val.csv').open(encoding='utf-8')))
             opp = ['atcs', 'nexperia', 'spt', 'edd', 'prioodd:B', 'srp:x20', 'twophase:x20', 'resched-SA']
             label = {'hyb5': 'resched-RT:hyb5', 'F3_gp': 'resched-RT:F3_gp', 'gp_rule': 'gprule:sel',
                      'F1_B20': 'resched-RT:F1_B20', 'hyb6_e1': 'resched-RT:hyb6_e1', 'F4': 'hybtp:F4'}
@@ -221,19 +221,19 @@ if __name__ == '__main__':
                                                  survivors=keep), indent=1), encoding='utf-8')
             print('early elimination:', json.dumps(report), flush=True)
             grid_for([(i, 105) for i in insts], keep, out)              # stage 2: opponents + survivors
-            merge(out, L / 'results_v3/sim2_val.csv')
+            merge(out, L / 'results/sim2_val.csv')
         else:
             if 'layer_2_skipped' in A4:
                 print('layer 2 skipped by amendment 4:', A4['layer_2_skipped'][:120], flush=True)
                 raise SystemExit(0)
             from lithoplanner.genfactory import FACTORIES
             keep = json.loads(elim_file.read_text(encoding='utf-8'))['survivors']
-            out = L / 'results_v3/parts_gen'
+            out = L / 'results/parts_gen'
             grid_for([(f['name'], f['seed']) for f in FACTORIES], keep, out)
-            merge(out, L / 'results_v3/sim2_gen.csv')
+            merge(out, L / 'results/sim2_gen.csv')
     elif cmd == 'select-final':
         # amendment 4 final_selection on layer 1 (seeds 104 + 105)
-        rows = list(csv.DictReader((L / 'results_v3/sim2_val.csv').open(encoding='utf-8')))
+        rows = list(csv.DictReader((L / 'results/sim2_val.csv').open(encoding='utf-8')))
         cell = {}
         for r in rows:
             cell.setdefault((r['instance'], r['seed']), {})[r['policy']] = r
@@ -272,12 +272,12 @@ if __name__ == '__main__':
         primary = passing[0] if passing else 'hyb5'
         secondary = passing[1] if len(passing) > 1 and res[passing[1]]['composite'] - res[primary]['composite'] <= 0.05 else None
         out = dict(pairs=pairs, candidates=res, primary=primary, secondary=secondary, passing=passing)
-        (L / 'results_v3/final_selection.json').write_text(json.dumps(out, indent=1), encoding='utf-8')
+        (L / 'results/final_selection.json').write_text(json.dumps(out, indent=1), encoding='utf-8')
         print(json.dumps(out, indent=1))
     elif cmd == 'test-final2':
-        # amendment 4 final test: 7 test snapshots x seeds 201-203, from scratch (results_v3/parts_test4)
-        sel = json.loads((L / 'results_v3/final_selection.json').read_text(encoding='utf-8'))
-        gp_tree = json.loads((L / 'results_v3/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
+        # amendment 4 final test: 7 test snapshots x seeds 201-203, from scratch (results/parts_test4)
+        sel = json.loads((L / 'results/final_selection.json').read_text(encoding='utf-8'))
+        gp_tree = json.loads((L / 'results/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
         H5 = {"c_min": 20, "exec": "atcsr", "k_tr": 2.0, "hard": True, "stay": True, "wait_off_min": 10,
               "urgent_h": 2, "urgent_idle_only": True}
         A4 = PROTO['amendment_4']
@@ -294,17 +294,17 @@ if __name__ == '__main__':
         timed += [(i, sd, pol, LIT, 'x20') for sd in seeds for i in insts for pol in ('srp', 'twophase')]
         rules = [(i, sd, pol, '{}', '') for sd in seeds for i in insts for pol in ('atcs', 'nexperia', 'spt', 'edd')]
         rules += [(i, sd, 'prioodd', json.dumps({'bound_h': B}), 'B') for sd in seeds for i in insts]
-        out = L / 'results_v3/parts_test4'
+        out = L / 'results/parts_test4'
         import threading
         th = threading.Thread(target=run_grid, args=(rules, out), kwargs=dict(parallel=3))
         th.start()                                   # rule methods use the remaining threads
         run_grid(timed, out, parallel=3)             # timed methods: 3 x (1 + 4 workers)
         th.join()
-        merge(out, L / 'results_v3/sim2_test4.csv')
+        merge(out, L / 'results/sim2_test4.csv')
     elif cmd == 'rho75':
         # POST-TEST sensitivity: lighter load rho = 0.75 on the 7 test snapshots, seed 201 only
-        sel = json.loads((L / 'results_v3/final_selection.json').read_text(encoding='utf-8'))
-        gp_tree = json.loads((L / 'results_v3/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
+        sel = json.loads((L / 'results/final_selection.json').read_text(encoding='utf-8'))
+        gp_tree = json.loads((L / 'results/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
         H5 = {"c_min": 20, "exec": "atcsr", "k_tr": 2.0, "hard": True, "stay": True, "wait_off_min": 10,
               "urgent_h": 2, "urgent_idle_only": True}
         A4 = PROTO['amendment_4']
@@ -316,19 +316,19 @@ if __name__ == '__main__':
         timed += [(i, sd, pol, LIT, 'x20') for sd in seeds for i in insts for pol in ('srp', 'twophase')]
         rules = [(i, sd, pol, '{}', '') for sd in seeds for i in insts for pol in ('atcs', 'nexperia', 'spt', 'edd')]
         rules += [(i, sd, 'prioodd', json.dumps({'bound_h': A4.get('prioodd_B', 20.0)}), 'B') for sd in seeds for i in insts]
-        out = L / 'results_v3/parts_rho75'
+        out = L / 'results/parts_rho75'
         import threading
         th = threading.Thread(target=run_grid, args=(rules, out), kwargs=dict(parallel=3, extra_args=ex))
         th.start()
         run_grid(timed, out, parallel=3, extra_args=ex)
         th.join()
-        merge(out, L / 'results_v3/sim2_rho75.csv')
+        merge(out, L / 'results/sim2_rho75.csv')
     elif cmd in ('a5-dev', 'a5-select', 'a5-test'):
-        L5 = L / 'results_v5'
+        L5 = L / 'results'
         L5.mkdir(exist_ok=True)
         H5 = {"c_min": 20, "exec": "atcsr", "k_tr": 2.0, "hard": True, "stay": True, "wait_off_min": 10,
               "urgent_h": 2, "urgent_idle_only": True}
-        f3_tree = json.loads((L / 'results_v3/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
+        f3_tree = json.loads((L / 'results/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
         CAND = {f'F5_X{x}': dict(H5, exec='rtd', hot_h=float(x)) for x in (0, 2, 4)}
         CAND['F5b_X2'] = dict(H5, exec='rtd', hot_h=2.0, cr_tier=True)
         for w in (0.05, 0.2, 1.0):
@@ -411,10 +411,10 @@ if __name__ == '__main__':
             merge(L5 / 'parts_test5', L5 / 'sim2_test5.csv')
     elif cmd == 'a6-test':
         # amendment 6: seeds 212, 213 on the 7 test snapshots, F3d frozen, same parameters as a5-test
-        L5 = L / 'results_v5'
+        L5 = L / 'results'
         H5 = {"c_min": 20, "exec": "atcsr", "k_tr": 2.0, "hard": True, "stay": True, "wait_off_min": 10,
               "urgent_h": 2, "urgent_idle_only": True}
-        f3_tree = json.loads((L / 'results_v3/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
+        f3_tree = json.loads((L / 'results/gp/selected_rule.json').read_text(encoding='utf-8'))['selected']['tree']
         grid = {'F3d_s8_w0.1': dict(H5, exec='gp', gp_expr=f3_tree, gp_smooth_w=0.1, gp_smooth_s0=8.0),
                 'F3_gp': dict(H5, exec='gp', gp_expr=f3_tree), 'hyb5': H5}
         insts, seeds = PROTO['test_instances'], [212, 213]

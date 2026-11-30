@@ -1,4 +1,4 @@
-"""README 成果圖：python lithoplanner/plot_readme.py lithoplanner/results_v5/sim2_test56.csv docs/img/test_results.png"""
+"""README 成果圖：python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results.png"""
 import sys
 
 import matplotlib

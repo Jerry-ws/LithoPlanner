@@ -15,6 +15,8 @@
 
 ![測試結果](docs/img/test_results.png)
 
+灰色是工廠常見的派工規則：EDD（交期最早先做）、SPT（加工最快先做）、ATCS（綜合考慮交期、加工時間與換線），以及 Nexperia 現行做法近似版。
+
 - 遲交和搬運的改善在 7 張快照上全部成立。
 - 沒有為了衝準時率而晾著舊單：期末仍逾期未完成的批數比 ATCS 少 23%、比 Nexperia 現行做法少 65%。
 - 對手還包括其他派工規則、3 個文獻方法和 SA／GA 重排，F3d 都不輸。
@@ -31,7 +33,7 @@ pip install -r requirements.txt
 python lithoplanner/download.py              # 下載公開快照（Deenen et al.）
 python -m pytest lithoplanner -q             # 單元測試
 python lithoplanner/batch_sim2.py a5-test    # 最終測試（數小時）
-python lithoplanner/plot_readme.py lithoplanner/results_v5/sim2_test56.csv docs/img/test_results.png
+python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results.png
 ```
 
 主要程式：`sim2.py`（滾動模擬與所有策略）、`gp.py`（GP 派工規則）、`lit_baselines.py`（文獻對手）、`core.py`（資料與檢查器）。
