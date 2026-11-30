@@ -21,7 +21,7 @@ flowchart TD
 
 ### Planning objective
 
-SA searches the lot order and machine assignment that minimise:
+SA searches the lot order and machine assignment that minimize:
 
 ```
 cost = 0.5 × (1 − PE) + 0.5 × tardiness + λ × moves
@@ -49,7 +49,7 @@ score = min( EFF / max(SLACK, 0.5) − 0.5 ,  1 / SLACK − MOVES )
 | EFF | how fast this scanner is for the lot: fastest processing time ÷ this scanner's time |
 | MOVES | how many items (reticle, pod) must be moved before the lot can start |
 
-**One fix**: the evolved rule (F3) had the fewest tardy lots, but for an overdue lot SLACK is negative, so `1 / SLACK` gives it the lowest score and it keeps getting pushed back. Old lots piled up. F3d treats an overdue lot's slack as 8 hours and adds a bonus that grows with lateness. Tardy lots went up 8 %, but old overdue lots left unfinished went down 27 %. A fab cannot leave old lots behind, so F3d is the final version.
+**One fix**: the evolved rule (F3) had the fewest tardy lots, but for an overdue lot SLACK is negative, so `1 / SLACK` gives it the lowest score and it keeps getting pushed back. Old lots piled up. F3d treats an overdue lot's slack as 8 hours and adds a bonus that grows with lateness. Tardy lots went up 8%, but old overdue lots left unfinished went down 27%. A fab cannot leave old lots behind, so F3d is the final version.
 
 ## Data
 
@@ -68,10 +68,10 @@ Percentages: the relative change in each of the 21 pairs (same snapshot, same se
 
 ![Test results](docs/img/test_results_en.png)
 
-Grey bars are common fab dispatching rules: EDD (earliest due date first), SPT (shortest processing time first), ATCS (weighs due date, processing time and setup together), plus the approximation of Nexperia's current practice.
+Gray bars are common fab dispatching rules: EDD (earliest due date first), SPT (shortest processing time first), ATCS (weighs due date, processing time and setup together), plus the approximation of Nexperia's current practice.
 
 - On every one of the 7 test snapshots, F3d beats ATCS on tardy lots, moves and move wait (sign test p = 0.016, significant); lots done is better on 5 snapshots and worse on 2, not significant.
-- Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23 % fewer of those than ATCS and 65 % fewer than the Nexperia approximation (compared on means, since some pairs have zero).
+- Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23% fewer of those than ATCS and 65% fewer than the Nexperia approximation (compared on means, since some pairs have zero).
 - Three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d.
 - Every simulated schedule is checked by an exact validator (no machine overlap, no reticle on two scanners at once, enough transfer time).
 
@@ -97,7 +97,7 @@ Raw data: `lithoplanner/results/sim2_test56.csv`; tests: `lithoplanner/results/t
 ## Limitations
 
 - Simulation only, and all snapshots come from one fab; noise and breakdown distributions are assumed.
-- The gain in lots done is not significant; the fair claim is that output does not get worse.
+- The gain in lots done is not significant, so the honest claim is only that output does not get worse.
 - The Nexperia baseline is rebuilt from a published description, not the fab's actual system.
 
 ## Reproduce
