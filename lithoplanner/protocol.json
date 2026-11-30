@@ -1,0 +1,324 @@
+{
+ "frozen_note": "Instance split fixed before any test-set run. Dev instances are used for every design and parameter choice; test instances are run once per (budget, seed) with frozen code. The 5_real_world_instances folder duplicates 5 of these 10 files (identical SHA-256), so only the 10-instance folder is used.",
+ "dev_instances": [
+  "Instance_02_305jobs",
+  "Instance_05_417jobs",
+  "Instance_08_625jobs"
+ ],
+ "test_instances": [
+  "Instance_01_292jobs",
+  "Instance_03_319jobs",
+  "Instance_04_392jobs",
+  "Instance_06_486jobs",
+  "Instance_07_560jobs",
+  "Instance_09_722jobs",
+  "Instance_10_823jobs"
+ ],
+ "objective": "Deenen et al. 2023 eq. (10), alpha=0.5, h=5400 s, beta=1 (values from the instance COSTWEIGHT sheet: alpha 0.5, schedulingHorizon 5400)",
+ "budgets_seconds": [
+  60,
+  240
+ ],
+ "budget_note": "240 s = the maximum computation time practitioners accept (paper Sec. IV-B); 60 s = a 1-minute rescheduling response",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "hardware": "one 16-thread Windows 11 PC; every method gets all 16 threads",
+ "primary_endpoint": "F (paper objective) per test instance, PLNS vs BEST-RULE, CPSAT-MONO, SA and GA at the same budget; exact two-sided sign test and Wilcoxon signed-rank over the 7 test instances (seed means); also gap to the relaxation lower bound and the share of the BEST-RULE excess over that bound that is removed",
+ "baseline_note": "R-NEXPERIA replicates the current production control published by Deenen, Adriaensen & Fowler (WSC 2022, Sec. 2.3) as far as a static snapshot allows; it is the factory-practice reference",
+ "secondary": "setup time, wafers finished within 90 min, PE_h, on-time jobs, auxiliary moves, makespan",
+ "methods": [
+  "R-NEXPERIA",
+  "R-EDD",
+  "R-SPT",
+  "R-SETUP",
+  "R-ATCS",
+  "R-SQ",
+  "BEST-RULE",
+  "CPSAT-MONO",
+  "SA",
+  "GA",
+  "PLNS"
+ ],
+ "plns": {
+  "size": 20,
+  "sub_limit": 1.5,
+  "procs": 16,
+  "workers_each": 1,
+  "ops": [
+   "time_all",
+   "time_group",
+   "pull_late",
+   "resource"
+  ],
+  "adaptive": true
+ },
+ "seeds_by_budget": {
+  "240": [
+   0,
+   1
+  ],
+  "60": [
+   0
+  ]
+ },
+ "seeds_note": "Reduced from 3 seeds to fit the overnight compute window; CPSAT-MONO runs seed 0 only (it never improved the warm start on dev).",
+ "amendment_1": "Dev-phase amendment, written before any test-set run: (1) methods R-NEXPERIA, SA, GA added; (2) lower bound replaced by a provably valid one (the earlier SPT-slot bound is invalid on parallel machines); (3) a CP model bug fixed (pod circuits lacked the depot self-loop, so an unused pod was impossible); (4) PLNS frozen as 4 neighbourhoods (time_all, time_group, pull_late, resource) with ALNS weights, chosen on dev instances 02/05/08 after one comparison round; (5) the reported primary summary adds the share of the BEST-RULE excess over the lower bound that is removed.",
+ "dynamic_sim": {
+  "written": "before any simulation run",
+  "instances": [
+   "Instance_01_292jobs",
+   "Instance_04_392jobs",
+   "Instance_07_560jobs",
+   "Instance_10_823jobs"
+  ],
+  "horizon_hours": 12,
+  "replications": 3,
+  "noise_levels": [
+   "default",
+   "high"
+  ],
+  "high_noise_instances": [
+   "Instance_04_392jobs",
+   "Instance_10_823jobs"
+  ],
+  "high_noise_reps": 2,
+  "policies": [
+   "nexperia",
+   "atcs",
+   "spt",
+   "resched-rule",
+   "resched-SA"
+  ],
+  "reschedule": {
+   "interval_s": 3600,
+   "budget_s": 20,
+   "threads": 16
+  },
+  "primary": "realised wafers completed in 12 h and realised normalised squared tardiness, resched-SA vs nexperia, paired by common random numbers",
+  "secondary": "on-time lots, realised setup seconds, reticle/pod transfers, utilisation",
+  "caveat": "noise distributions are assumptions shaped after Deenen, Adriaensen & Fowler (WSC 2022); no MES samples are public, so this is not a calibrated digital twin"
+ },
+ "amendment_2_ml": {
+  "written": "after the main test (whose conclusions stay as reported) and before any PLNS+ML test run",
+  "method": "PLNS+ML: identical PLNS, but each round 3x candidate windows are generated and a LightGBM classifier (mlns.py, frozen hyper-parameters) keeps the 16 with highest predicted improvement probability; inference time counts in the wall budget",
+  "training": "search logs of PLNS (seed 5, 60 s) on the 3 dev instances only; no test-instance data",
+  "dev_evidence": "leave-one-instance-out on dev: better on 6/6 seed pairs (results_v2/ml_eval_dev.json)",
+  "test": "7 test instances, budgets 60 s and 240 s, seed 0, run once; compared with the already-recorded PLNS seed-0 runs at the same budget; paired sign test and Wilcoxon",
+  "status": "secondary, separately pre-registered analysis; does not replace the primary endpoint"
+ },
+ "amendment_3": {
+  "written": "2026-11-21, during the dev phase and before any amendment-3 test-set run; the 7 test snapshots were already used once (static test, amendment 1/2) and are used here a SECOND time, with new random seeds and a new rolling-arrival scenario",
+  "question": "In a photolithography area with shared reticles and pods, can a resource-aware re-planner produce more output per shift and less tardiness without increasing the transfer burden, compared with factory-practice dispatching, the best rules, SA and GA?",
+  "simulator": "lithoplanner/sim2.py: start from the real snapshot WIP, Poisson lot arrivals cloned from the snapshot product/quantity mix (rho 0.85 of machine time), due = arrival + U(8, 24) h, 2 days = 6 shifts of 8 h, processing noise / operator-delayed setups / machine downs as sim.py DEFAULT_NOISE, common random numbers per (snapshot, seed); the re-planner only sees nominal ends and the mean repair time. Correctness tests: lithoplanner/test_sim2.py",
+  "kpis": {
+   "throughput": [
+    "lots completed (per shift)",
+    "wafers"
+   ],
+   "tardiness": [
+    "tardy lots (completed late + unfinished past due)",
+    "wafer-weighted tardiness (wafer-h), unfinished lots charged to the horizon end"
+   ],
+   "transfer burden": [
+    "reticle/pod transfers",
+    "machine wait caused by transfers (h)"
+   ],
+   "also reported": [
+    "wait per transfer (s)",
+    "WIP at end",
+    "setup hours",
+    "per-shift series"
+   ]
+  },
+  "opponents": [
+   "nexperia (R-NEXPERIA practice replica)",
+   "atcs",
+   "spt",
+   "edd (the rule family; BEST-RULE = every rule kept separately, i.e. the best rule PER KPI)",
+   "resched-SA",
+   "resched-GA (paper objective, same 2 h + on-down re-planning, same 10 s budget, 4 planner workers)"
+  ],
+  "cp_sat_note": "monolithic CP-SAT is not an opponent in the rolling simulation: in the static test it never improved the warm start at 60 s and ran out of memory on 5/7 snapshots at 240 s; a 10 s re-planning budget is far below that",
+  "win_criterion": "WIN = for EVERY opponent, the mean paired difference of every KPI in each of the three dimensions is not worse, and at least one dimension is significantly better (pair-level exact sign test p < 0.05 on both its KPIs). Pairs = snapshot x seed; the snapshot-level sign test (7 snapshots, min p 0.016) is reported as the independent-unit check. If not a WIN, the result is reported as the trade-off it is.",
+  "transfer_cost_sensitivity": "each transfer costs c in {1,3,5,10} minutes of machine time; cost-adjusted lots per shift (analyze_sim2.py) must keep the same ranking",
+  "dev": "dev snapshots 02/05/08 with dev seeds 101-103 (comparison) and 301-330 (RL training only)",
+  "test": "7 test snapshots x seeds 201, 202, 203, run once with the frozen final configuration",
+  "final_selection_rule": "the resched-RT configuration (fixed mode, rule switch or learned bandit) that is no worse than BOTH nexperia and atcs on the most of the 4 core KPIs (lots, tardy lots, transfers, transfer wait) on the dev pairs; ties -> higher mean interval reward score (lots - tardy - (5 x transfers + wait minutes) / mean lot minutes)",
+  "rl": {
+   "status": "pre-registered before any RL training",
+   "role": "selects the re-planner MODE for the next 2 h at each scheduled re-planning instant; never dispatches; plans still come from SA + exact decoder",
+   "arms": "rlsel.ARMS: c5, c20, c40, c20_fa, c20_fa_w1, c20_fa_l10 (every arm is also run as a fixed policy on the dev pairs)",
+   "state": "12 scale-free features, rlsel.context (urgent / overdue share, waiting lots per machine / reticle / pod, busy-machine share, last-interval outcomes, time)",
+   "reward": "per interval: lots completed - lots turned tardy - (5 min x transfers + transfer-wait minutes) / mean lot minutes",
+   "learner": "disjoint LinUCB, ridge 1, alpha 1 while training (online inside an episode, refit from all logs between rounds of 4 parallel episodes)",
+   "budget": "3 h wall or 90 episodes (dev snapshots x seeds 301-330), whichever first; no tuning of the learner after seeing dev-evaluation results",
+   "comparisons": "on dev seeds 101-103: learned bandit (greedy), rule switch (rlsel.rule_choice, hand-written), random switch, each fixed arm, best fixed arm, oracle = best fixed arm per pair in hindsight",
+   "honesty": "if the bandit does not beat the best fixed arm it is reported as such"
+  },
+  "final": {
+   "written": "2026-11-21, after all dev rounds and BEFORE any amendment-3 test-set run",
+   "candidate_name": "LithoPlanner hybrid (hyb5)",
+   "candidate": {
+    "c_min": 20,
+    "exec": "atcsr",
+    "k_tr": 2.0,
+    "hard": true,
+    "stay": true,
+    "wait_off_min": 10,
+    "urgent_h": 2,
+    "urgent_idle_only": true
+   },
+   "candidate_meaning": "every 2 h (and after a machine down) resched-RT plans the next ~2 h with SA (10 s, 4 workers) and fixes WHERE: each planned lot to its planned machine and pod, each reticle to the machine of its first planned use; at every machine-free event ATCS-R (ATCS index x exp(-2 x moves x 300 s / pbar)) picks WHAT runs next among the lots allowed on that machine; a lot outside the plan runs where its reticle and pod already are (no move) unless it is due within 2 h and the resources it needs are idle long enough to travel; a machine with nothing allowed waits up to 10 min (checked every 2 min) and then takes the best ATCS-R lot",
+   "backup_name": "ATCS-R k1_w1 (pure dispatching rule, reported, not used for the verdict)",
+   "backup": {
+    "k_tr": 1.0,
+    "k_wait": 1.0
+   },
+   "selection_record": "dev 9 pairs (results_v3/dev_table_hyb.md): hyb5 1539 lots / 335 tardy / 316 transfers / 5.62 h transfer wait; hyb3 1549 / 372 / 267 / 5.21; SPT 1548 lots; ATCS 354 tardy; nexperia 781 transfers, 8.45 h. Pre-set rule for hyb6 (machine-efficiency factor): adopt only if on 08/102 lots >= 1650 AND tardy <= 438 AND seed-101 snapshots not worse; e1 gave 1667 lots but 448 tardy -> not adopted; hyb5 frozen.",
+   "non_inferiority": "a KPI counts as 'not worse' vs an opponent when the mean paired relative difference is no worse than 1 % (same margin for every core KPI). This margin was fixed after seeing the dev results (hyb5 lots were 0.6 % below SPT) and before any test run.",
+   "win_criterion_final": "WIN = vs every opponent, all 4 core KPIs (lots, tardy lots, transfers, transfer wait) not worse by the 1 % margin, and at least one core KPI significantly better (exact sign test over the 21 snapshot x seed pairs, p < 0.05). Also reported: snapshot-level sign tests (7 independent units, min p 0.016) and the strict (0 % margin) version.",
+   "opponents_final": [
+    "nexperia",
+    "atcs",
+    "edd",
+    "spt",
+    "resched-SA",
+    "resched-GA",
+    "resched-RT:c20"
+   ],
+   "test_seeds": [
+    201,
+    202,
+    203
+   ],
+   "after_test": "transfer-cost sensitivity (1/3/5/10 min), lighter load rho = 0.75 on the test snapshots (sensitivity, run after the main test), README states that rho = 0.85 is an overloaded regime (a permanent backlog for every policy)"
+  }
+ },
+ "amendment_4": {
+  "status": "partial, written before any run on seeds 104-105 and before any amendment-4 test run",
+  "reason": "hyb3 -> hyb5 were iterated on dev seed 101 (and hyb6 was rejected on 08/102), GP evolves on seed 101 and selects on 102-103, PrioODD's B was chosen on seed 101: comparing on seeds 101-103 favours the methods tuned there. Seeds 101-103 are therefore screening only.",
+  "validation_seeds": [
+   104,
+   105
+  ],
+  "validation_use": "3 dev snapshots x seeds 104, 105 (6 pairs, never used by any method). Every candidate runs once there with frozen settings: hyb5, PrioODD (B = 20 h, chosen on seed 101), SRP and twophase (10 s x 4 CP-SAT workers per call), F1 (hyb5 + PrioODD load release, B follows PrioODD), F3 (hyb5 with the selected GP rule), the pure GP rule, atcs, nexperia, spt. Which methods enter the final test is decided on these 6 pairs (reported in full).",
+  "guard_kpis": "wafer-weighted tardiness and overdue-unfinished lots at the end are reported for every method as guards (added after GP v1 gamed the tardy-lot count by starving overdue lots)",
+  "final_test": "7 test snapshots x seeds 201-203, all selected methods and all opponents run together, from scratch, under the same CPU load; the paused amendment-3 test parts (23 runs, seed 201) are not reused",
+  "prioodd_B": 20.0,
+  "prioodd_B_record": "chosen on dev seed 101 x 3 snapshots from {2,5,10,20,50} h by the composite score (B=20: +0.199; B=10: +0.282; B=50: +0.427)",
+  "validation_layers": {
+   "layer_1": "same factories, other days: dev snapshots 02/05/08 x seeds 104, 105 (6 pairs)",
+   "layer_2": "unseen factories: GEN1-GEN6 from lithoplanner/genfactory.py, built ONLY from statistics / building blocks of dev snapshots 02/05/08 (no test-snapshot information), machine count x0.7/1.0/1.3, product count x0.7/1.0/1.3, reticle sharing low/mid/high, rho 0.75/0.85/0.95, one simulation seed each (401-406). Generator code, the six parameter sets and the generated factory files are committed before any method is run on them. Seeds 301-330 were skipped because the paused RL protocol had reserved them.",
+   "entry_rule": "a method enters the final test only if it is not clearly worse in EITHER layer; clearly worse = on the mean over that layer's pairs, worse than the best opponent by more than 1 % on a core KPI where hyb5's margin is the reference, or worse than ATCS by more than 1 % on a guard KPI (wafer-weighted tardiness, overdue-unfinished). All methods' layer results are reported.",
+   "same_candidates": "hyb5, F1, F3 (GP rule as hyb5 dispatch), pure GP rule, PrioODD B20, SRP, twophase, resched-SA, resched-GA, RT c20, atcs, nexperia, spt, edd; timed methods run 3 at a time"
+  },
+  "plan_A": {
+   "decided": "by the user before any validation run (time budget ~2.5 h)",
+   "dropped_opponents_in_validation": "resched-GA and RT c20 are not run in either validation layer (both far behind on the 9 dev pairs: GA 1434 lots / 553 tardy, c20 468 tardy); resched-SA is kept; all three are in the final test",
+   "lit_seconds": 1.667,
+   "lit_compute_rule": "SRP and twophase get the same compute per simulated hour as hyb5's planner: hyb5 = 10 s x 4 workers every 2 h, SRP/twophase are called every 20 min -> 1.667 s x 4 CP-SAT workers per call (10 s per call would give them 6x hyb5's compute)",
+   "early_elimination": "our candidates (hyb5, F3 = hyb5 with the GP rule as dispatch index, pure GP rule) run layer 1 seed 104 first (3 pairs); a candidate whose mean on any core KPI is more than 5 % worse than the best opponent value on that KPI (opponents: atcs, nexperia, spt, edd, PrioODD B20, SRP, twophase, resched-SA) is eliminated early (recorded in results_v3/val_elimination.json and the README); opponents always run all pairs",
+   "layer_2": "six generated factories GEN1-GEN6, one simulation seed each (401-406), opponents + surviving candidates",
+   "F1_screening": "F1 (hyb5 + PrioODD load release) was dropped at screening on dev seed 101 (3 snapshots, B = 10 h): lots 1530 / tardy 310 / transfers 473 / transfer wait 6.66 h vs hyb5 1534 / 321 / 333 / 4.68 (transfers and wait +42 %, all four KPIs worse on snapshot 05); a B = 20 h F1 was not run"
+  },
+  "readmitted_and_F4": {
+   "decided": "by the consultant on the user's authority, before any validation run",
+   "reason": "hyb5 was iterated on dev seed 101, so rejecting hyb5 variants on seed 101 is biased in hyb5's favour",
+   "readmitted": {
+    "F1_B20": "hyb5 + PrioODD load release with B = 20 h (rejected at seed-101 screening with B = 10 h)",
+    "hyb6_e1": "hyb5 + machine-efficiency factor gamma = 1 in ATCS-R (rejected on 08/102 by the pre-set hyb6 rule)"
+   },
+   "F4": "policy 'hybtp': the twophase (Ham & Cho reconstruction) lot -> machine assignment every 20 min with the same compute per simulated hour as hyb5 (1.667 s x 4 workers) is the planning layer; the dispatch layer is hyb5's (ATCS-R k = 2, planned lots only on their assigned machine, zero-move rule for unplanned lots, idle-resource urgent exemption, 10 min wait); twophase plans no pods, so the pod is free among eligible ones; no seed-101 screening, straight into layer 1",
+   "rule": "all three enter layer 1 seed 104 under the same early-elimination rule (any core KPI > 5 % worse than the best opponent); no further fusions"
+  },
+  "dominance_elimination": {
+   "added": "after partial seed-104 results were seen (02 complete, 05 partly), before the seed-104 elimination step; decided by the consultant on the user's authority",
+   "rule": "on the seed-104 mean over the 3 dev snapshots, a candidate that is not better than another candidate on any of the 4 core KPIs and is worse by more than 2 % on at least one is eliminated (no seed 105, no layer 2); hyb5 (frozen in amendment 3) is exempt from both elimination rules and always runs as the reference",
+   "reporting": "eliminated candidates' numbers are reported in the README"
+  },
+  "layer_2_skipped": "decided by the user before seed 105 finished and before layer 2 started: layer 2 (generated factories) is NOT run. Reason: the 4 remaining candidates all derive from hyb5, so they share the same home advantage on the dev factories; generalisation to unseen situations is answered by the final test (7 real snapshots, unseen by every method). The generator and the six factories stay committed (genfactory.py) but no method was run on them.",
+  "final_selection": {
+   "written": "before the complete seed-105 averages were seen",
+   "data": "layer 1 = dev snapshots 02/05/08 x seeds 104 and 105 (6 pairs), mean over the 6 pairs",
+   "entry_rule_concrete": "a candidate passes if (a) on every core KPI (lots, tardy lots, transfers, transfer wait) its mean is better than, or within 1 % of, the best opponent mean on that KPI (opponents: atcs, nexperia, spt, edd, PrioODD B20, SRP, twophase, resched-SA), and (b) on both guard KPIs (wafer-weighted tardiness, overdue-unfinished at the end) it is better than, or within 1 % of, ATCS",
+   "primary": "among passing candidates (hyb5, F3_gp, F1_B20, hyb6_e1), the one with the best mean composite score = mean over pairs of -(lots/lots_atcs - 1) + (tardy/tardy_atcs - 1) + (wtard/wtard_atcs - 1) + 0.5 (transfers/transfers_nexperia - 1) + 0.5 (wait/wait_nexperia - 1)",
+   "secondary": "the second-best passing candidate enters the test as a secondary candidate if its composite score is within 0.05 of the primary; the conclusion is drawn on the primary",
+   "no_pass": "if no candidate passes, hyb5 (frozen in amendment 3) is the primary candidate and this is reported",
+   "hyb5_in_test": "hyb5 always runs in the test (amendment-3 frozen method), whether or not it is primary"
+  },
+  "final_test_plan": {
+   "pairs": "7 test snapshots x seeds 201, 202, 203 (21 pairs), from scratch; the paused amendment-3 parts are not reused",
+   "methods": "primary (+ secondary) candidate, hyb5, opponents nexperia, atcs, spt, edd, PrioODD B20, SRP and twophase (1.667 s x 4 workers per call), resched-SA, resched-GA, RT c20",
+   "cpu": "timed methods (hyb family, SA, GA, c20, SRP, twophase) 3 at a time with 4 workers each; rule methods run at the same time on the remaining threads; nothing else runs during the test",
+   "after": "analysis (final criterion of amendment 3 with 1 % margin + guard KPIs), transfer-cost sensitivity 1/3/5/10 min, rho = 0.75, README"
+  }
+ },
+ "amendment_5": {
+  "written": "2026-11-22, after the amendment-4 final test, before any amendment-5 run",
+  "why": "F3's GP formula min(EFF/max(SLACK,0.5) - 0.5, 1/SLACK - MOVES) gives a lot that has JUST become late (SLACK = -0.1 h) score -10, the lowest of all; a lot 1 h late (-1.0) ranks below a lot due tomorrow (SLACK = 24 h, -0.46) (verified numerically). This explains 'fewer tardy lots, but late lots later' (wafer-weighted tardiness +1.5 %, overdue-unfinished +22 % vs ATCS on the amendment-4 test).",
+  "candidates": {
+   "F5_X0 / F5_X2 / F5_X4": "hyb5 architecture (planning layer, zero-move rule, idle-resource urgent exemption, 10 min wait) with fab RTD-style tiered dispatch (sim2.choose_rtd): tier 1 lots overdue by more than X h, most overdue first; tier 2 lots whose reticle and pod are on the machine, smallest critical ratio (due - now) / processing time; tier 3 the rest by critical ratio. X in {0, 2, 4} h only.",
+   "GP3": "hyb5 architecture with a GP index whose overdue-first layer is fixed (overdue lots first, most overdue first); GP evolves only the order of lots not yet overdue; delivery-first fitness (gp3.py), dev seed 101 evolution, seeds 102-103 selection, 2 h budget, 2 workers"
+  },
+  "references_on_dev": "atcs, nexperia, F3 (amendment-4 primary), hyb5",
+  "dev_data": "new dev seeds 106, 107 x dev snapshots 02/05/08 (6 pairs, never used); quick iteration on seed 106 first",
+  "selection": {
+   "tier_1_gate": "each of on-time share ((lots - late_done) / lots), wafer-weighted tardiness and overdue-unfinished at the end must be no worse than ATCS by more than 1 % (relative, mean over the 6 pairs)",
+   "among_passing": "lexicographic: tier 2 (lots higher, mean wait lower; a KPI difference within 2 % is a tie), then tier 3 (fewer transfers)",
+   "none_pass": "the candidate with the fewest tier-1 violations, then the smallest total violation, is primary; reported as NOT passing",
+   "one_primary": "exactly one primary candidate enters the final test"
+  },
+  "final_test": "7 test snapshots x NEW seed 211 (1 seed; the snapshots were used before, the seed is new): primary + opponents atcs, edd, nexperia, spt, PrioODD B20, twophase, SRP (1.667 s x 4 workers per call), F3, hyb5; timed methods 3 at a time, rules alongside; reported with the tiered fab view, the amendment-4 guards and the full KPI table",
+  "time_budget": "4-5 h total; report first if exceeded",
+  "update_1": {
+   "written": "after the first ~10 min of GP3 evolution (stopped, no result used) and before any GP3 result was seen",
+   "GP3": "fitness adds cycle time: + (mean_wait / mean_wait_atcs - 1) at weight 1 (same tier as output); constants are evolved (ephemeral random constants in [-2, 2]); overdue layer B + w x lateness with B = 1e12, w = 1 (any w > 0 gives the same order); the selected rule is validated inside the hyb5 architecture on seeds 106-107",
+   "F3b": "reference only, one configuration: F3's GP formula for lots not yet overdue + the same fixed overdue-first layer (w = 1, F3 constant 0.5 unchanged); seed 106 x 3 dev snapshots; no grid",
+   "F5": "unchanged (X in {0, 2, 4} h)",
+   "selection": "unchanged rule over the candidates F5_X*, GP3 (F3b is a reference, not selectable unless it is the only candidate passing tier 1)"
+  },
+  "update_2": "GP3 terminal set adds CR = (due - now) / processing time on the candidate machine (standard RTD critical ratio). The previous GP3 run was stopped after its generation-0 progress line had been printed (seen only as a liveness check) and is discarded; GP3 restarts from scratch with 2 workers and a 2 h budget.",
+  "update_3": {
+   "written": "after partial seed-106 results (F5 fixed the guards but lost 7-13 % tardy lots vs ATCS on 02/05), before any F5b run",
+   "F5b_X2": "F5 with an extra tier: hot lots (> 2 h overdue, most overdue first) -> lots behind schedule CR < 1 (smallest CR first) -> lots whose reticle and pod are on the machine (by CR) -> the rest (by CR); X = 2 h only; seed 106 x 3 dev snapshots first",
+   "selectable": "F5b_X2 joins the candidate set of the unchanged selection rule"
+  },
+  "update_4": {
+   "written": "after seed-106 on-time shares showed F5 (all X) 1-6 points below ATCS on all 3 snapshots (F5 closed), before any F3c run",
+   "F3c": "F3's GP formula unchanged for lots that can still make their due date; for a lot with SLACK <= 0 the formula is evaluated with SLACK = 0.1 h (most urgent, removes the 1/SLACK pathology) and w x hours overdue is added; no large base score, so late lots move forward smoothly instead of absolutely first; w in {0.05, 0.2, 1}; seed 106 x 3 dev snapshots",
+   "selectable": "F3c variants join the candidate set of the unchanged selection rule"
+  },
+  "update_5": {
+   "written": "after partial F3c seed-106 results (all w lowered the on-time share by 0.5-2.3 points vs ATCS; F3c stopped), before any F3d run",
+   "diagnosis": "clamping SLACK to 0.1 h makes a just-late lot the most urgent (1/0.1 = 10), i.e. absolute priority again; F3's on-time advantage comes from not serving lots that can no longer make their due date first",
+   "F3d": "as F3c but a lot with SLACK <= 0 is evaluated with an ordinary slack S0 (mid-queue) plus w x hours overdue; grid S0 in {8, 24} h x w in {0.02, 0.1}; seed 106 x 3 dev snapshots",
+   "stop_rule": "if no F3d variant reaches on-time share >= ATCS - 1 point with both guards not worse than ATCS, stop searching formulas and report the on-time vs old-lot trade-off curve (F3, F3d, hyb5, F3b positions) for the user to choose"
+  }
+ },
+ "amendment_6": {
+  "written": "2026-11-22, after the amendment-5 final test (seed 211) results were seen, before any seed-212/213 run",
+  "honesty": "the decision to add seeds was taken AFTER seeing the seed-211 results (optional stopping); pooled p-values over seeds 211-213 are reported with this caveat; the seed-211-only results stay reported unchanged",
+  "seeds": [
+   212,
+   213
+  ],
+  "snapshots": "the 7 test snapshots, parameters identical to a5-test, F3d frozen (S0 = 8 h, w = 0.1), no code change",
+  "methods": "timed: F3d, F3, hyb5 (about 30 min each for 14 runs at 3 in parallel); rules: atcs, edd, nexperia, spt, PrioODD B20. SRP and twophase are NOT re-run (another ~1 h would exceed the 1-2 h budget); their seed-211 results remain reported",
+  "analysis": "pooled seeds 211-213 = 21 pairs: pair-level exact sign test and snapshot-level sign test on 3-seed means (7 snapshots, smallest p 0.016), for each opponent; guards (wafer-weighted tardiness, overdue-unfinished vs ATCS) and the tiered fab view; SRP/twophase comparisons only on seed 211 (7 pairs)",
+  "reporting": "reported whatever the result; F3d is not changed"
+ },
+ "amendment_7": {
+  "written": "2026-11-23, after all amendment-5/6 results were seen, before any FIFO or CR run and before the FIFO/CR code was written",
+  "purpose": "add two industry-standard rule baselines that were missing as opponents (added after the fact); F3d and every other method are NOT re-run or changed, so running on the same test set is no contamination of F3d",
+  "FIFO": "when a machine becomes free, among the candidate lots (same set as the other rules: eligible lot x eligible pod whose earliest start is within 300 s of the earliest candidate) pick the lot that was released earliest (snapshot WIP released at t = 0, new lots at their arrival); ties -> earliest start, then lot id",
+  "CR": "same candidate set; pick the smallest critical ratio CR = (due - now) / processing time of the lot on this machine; overdue lots have CR < 0 and therefore come first; ties -> earliest start, then lot id",
+  "pod_choice": "as for the existing rules (the chosen candidate carries its pod; among equal keys the pod with the earliest start)",
+  "parameters": "none; nothing is tuned",
+  "runs": "7 test snapshots x seeds 211, 212, 213, settings identical to a5-test / a6-test (2 days, rho 0.85, same arrival and noise draws); rules do not depend on wall-clock time",
+  "analysis": "FIFO and CR are added as opponents to the existing F3d comparison (pair-level and snapshot-level exact sign tests, guards, tiered fab view) on the pooled 211-213 results; existing rows are read unchanged",
+  "reporting": "reported whatever the result; README marks FIFO and CR as opponents added afterwards"
+ }
+}

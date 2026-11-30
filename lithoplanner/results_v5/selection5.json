@@ -1,0 +1,94 @@
+{
+ "pairs": [
+  [
+   "Instance_02_305jobs",
+   "106"
+  ],
+  [
+   "Instance_02_305jobs",
+   "107"
+  ],
+  [
+   "Instance_05_417jobs",
+   "106"
+  ],
+  [
+   "Instance_05_417jobs",
+   "107"
+  ],
+  [
+   "Instance_08_625jobs",
+   "106"
+  ],
+  [
+   "Instance_08_625jobs",
+   "107"
+  ]
+ ],
+ "candidates": {
+  "F3d_s8_w0.02": {
+   "tier1_worse_than_atcs_pct": {
+    "ontime_share": -6.48,
+    "wtard_wafer_h": -1.85,
+    "overdue_unfinished": -12.12
+   },
+   "passes": true,
+   "lots": 1549.6666666666667,
+   "mean_wait_h": 10.198227762341785,
+   "transfers": 250.33333333333334
+  },
+  "F3d_s8_w0.1": {
+   "tier1_worse_than_atcs_pct": {
+    "ontime_share": -4.77,
+    "wtard_wafer_h": -2.45,
+    "overdue_unfinished": -17.0
+   },
+   "passes": true,
+   "lots": 1552.8333333333333,
+   "mean_wait_h": 10.175541838183017,
+   "transfers": 242.33333333333334
+  },
+  "F3d_s24_w0.02": {
+   "tier1_worse_than_atcs_pct": {
+    "ontime_share": -6.45,
+    "wtard_wafer_h": -2.5,
+    "overdue_unfinished": -14.14
+   },
+   "passes": true,
+   "lots": 1553.0,
+   "mean_wait_h": 10.106201962982324,
+   "transfers": 247.83333333333334
+  },
+  "F3d_s24_w0.1": {
+   "tier1_worse_than_atcs_pct": {
+    "ontime_share": -4.61,
+    "wtard_wafer_h": -2.63,
+    "overdue_unfinished": -15.15
+   },
+   "passes": true,
+   "lots": 1550.5,
+   "mean_wait_h": 10.166622084594543,
+   "transfers": 257.1666666666667
+  },
+  "GP3": {
+   "tier1_worse_than_atcs_pct": {
+    "ontime_share": -0.31,
+    "wtard_wafer_h": -3.11,
+    "overdue_unfinished": -19.87
+   },
+   "passes": true,
+   "lots": 1554.0,
+   "mean_wait_h": 10.148629611097132,
+   "transfers": 340.6666666666667
+  }
+ },
+ "passing": [
+  "F3d_s8_w0.02",
+  "F3d_s8_w0.1",
+  "F3d_s24_w0.02",
+  "F3d_s24_w0.1",
+  "GP3"
+ ],
+ "primary": "F3d_s8_w0.1",
+ "primary_passes": true
+}

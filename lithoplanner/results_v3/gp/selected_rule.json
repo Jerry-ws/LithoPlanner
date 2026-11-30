@@ -1,0 +1,610 @@
+{
+ "selected": {
+  "tree": [
+   "min",
+   [
+    "sub",
+    [
+     "pdiv",
+     "EFF",
+     [
+      "max",
+      "SLACK",
+      "0.5"
+     ]
+    ],
+    "0.5"
+   ],
+   [
+    "sub",
+    [
+     "pdiv",
+     "1",
+     [
+      "max",
+      "SLACK",
+      "SLACK"
+     ]
+    ],
+    "MOVES"
+   ]
+  ],
+  "expr": "min(sub(pdiv(EFF, max(SLACK, 0.5)), 0.5), sub(pdiv(1, max(SLACK, SLACK)), MOVES))",
+  "fit101": -0.6675836115959823,
+  "gen": 12,
+  "fit_102_103": -0.7047037952499475,
+  "kpi_102_103": [
+   {
+    "inst": "Instance_02_305jobs",
+    "seed": 102,
+    "lots": 1550,
+    "tardy": 158,
+    "tr": 160,
+    "trw": 0.56,
+    "wtard": 199107,
+    "open": 37,
+    "meanw": 8.5
+   },
+   {
+    "inst": "Instance_02_305jobs",
+    "seed": 103,
+    "lots": 1561,
+    "tardy": 152,
+    "tr": 217,
+    "trw": 2.04,
+    "wtard": 199240,
+    "open": 29,
+    "meanw": 8.14
+   },
+   {
+    "inst": "Instance_05_417jobs",
+    "seed": 102,
+    "lots": 1336,
+    "tardy": 434,
+    "tr": 714,
+    "trw": 16.38,
+    "wtard": 359770,
+    "open": 230,
+    "meanw": 11.5
+   },
+   {
+    "inst": "Instance_05_417jobs",
+    "seed": 103,
+    "lots": 1377,
+    "tardy": 377,
+    "tr": 598,
+    "trw": 14.37,
+    "wtard": 343599,
+    "open": 188,
+    "meanw": 11.24
+   },
+   {
+    "inst": "Instance_08_625jobs",
+    "seed": 102,
+    "lots": 1575,
+    "tardy": 345,
+    "tr": 125,
+    "trw": 0.89,
+    "wtard": 435328,
+    "open": 147,
+    "meanw": 14.2
+   },
+   {
+    "inst": "Instance_08_625jobs",
+    "seed": 103,
+    "lots": 1613,
+    "tardy": 307,
+    "tr": 132,
+    "trw": 0.89,
+    "wtard": 426815,
+    "open": 129,
+    "meanw": 13.21
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "tree": [
+    "min",
+    [
+     "sub",
+     [
+      "pdiv",
+      "EFF",
+      [
+       "max",
+       "SLACK",
+       "1"
+      ]
+     ],
+     "0.5"
+    ],
+    [
+     "sub",
+     [
+      "pdiv",
+      "1",
+      [
+       "max",
+       "SLACK",
+       "MOVES"
+      ]
+     ],
+     "MOVES"
+    ]
+   ],
+   "expr": "min(sub(pdiv(EFF, max(SLACK, 1)), 0.5), sub(pdiv(1, max(SLACK, MOVES)), MOVES))",
+   "fit101": -0.7240768179911171,
+   "gen": 15,
+   "fit_102_103": -0.43785118572721266,
+   "kpi_102_103": [
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 102,
+     "lots": 1573,
+     "tardy": 191,
+     "tr": 377,
+     "trw": 5.93,
+     "wtard": 196864,
+     "open": 29,
+     "meanw": 8.19
+    },
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 103,
+     "lots": 1616,
+     "tardy": 207,
+     "tr": 352,
+     "trw": 4.34,
+     "wtard": 198877,
+     "open": 27,
+     "meanw": 7.21
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 102,
+     "lots": 1368,
+     "tardy": 430,
+     "tr": 564,
+     "trw": 14.87,
+     "wtard": 348117,
+     "open": 212,
+     "meanw": 11.01
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 103,
+     "lots": 1384,
+     "tardy": 404,
+     "tr": 589,
+     "trw": 16.46,
+     "wtard": 339677,
+     "open": 185,
+     "meanw": 11.07
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 102,
+     "lots": 1584,
+     "tardy": 513,
+     "tr": 177,
+     "trw": 1.13,
+     "wtard": 425946,
+     "open": 167,
+     "meanw": 14.18
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 103,
+     "lots": 1614,
+     "tardy": 414,
+     "tr": 132,
+     "trw": 0.46,
+     "wtard": 403286,
+     "open": 106,
+     "meanw": 13.21
+    }
+   ]
+  },
+  {
+   "tree": [
+    "min",
+    [
+     "sub",
+     [
+      "pdiv",
+      "EFF",
+      [
+       "max",
+       "SLACK",
+       "EFF"
+      ]
+     ],
+     "0.5"
+    ],
+    [
+     "sub",
+     [
+      "pdiv",
+      "1",
+      [
+       "max",
+       "SLACK",
+       "SLACK"
+      ]
+     ],
+     "MOVES"
+    ]
+   ],
+   "expr": "min(sub(pdiv(EFF, max(SLACK, EFF)), 0.5), sub(pdiv(1, max(SLACK, SLACK)), MOVES))",
+   "fit101": -0.6714581856395335,
+   "gen": 13,
+   "fit_102_103": -0.6733478155100739,
+   "kpi_102_103": [
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 102,
+     "lots": 1551,
+     "tardy": 161,
+     "tr": 158,
+     "trw": 1.03,
+     "wtard": 199554,
+     "open": 38,
+     "meanw": 8.49
+    },
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 103,
+     "lots": 1566,
+     "tardy": 152,
+     "tr": 198,
+     "trw": 1.65,
+     "wtard": 200973,
+     "open": 29,
+     "meanw": 8.12
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 102,
+     "lots": 1337,
+     "tardy": 435,
+     "tr": 740,
+     "trw": 16.42,
+     "wtard": 360040,
+     "open": 233,
+     "meanw": 11.49
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 103,
+     "lots": 1376,
+     "tardy": 355,
+     "tr": 614,
+     "trw": 14.55,
+     "wtard": 342821,
+     "open": 185,
+     "meanw": 11.29
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 102,
+     "lots": 1580,
+     "tardy": 354,
+     "tr": 174,
+     "trw": 1.52,
+     "wtard": 435447,
+     "open": 155,
+     "meanw": 14.17
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 103,
+     "lots": 1605,
+     "tardy": 314,
+     "tr": 113,
+     "trw": 0.77,
+     "wtard": 428562,
+     "open": 135,
+     "meanw": 13.24
+    }
+   ]
+  },
+  {
+   "tree": [
+    "min",
+    [
+     "sub",
+     [
+      "pdiv",
+      "EFF",
+      [
+       "max",
+       "SLACK",
+       "0.5"
+      ]
+     ],
+     "0.5"
+    ],
+    [
+     "sub",
+     [
+      "pdiv",
+      "1",
+      [
+       "max",
+       "SLACK",
+       "SLACK"
+      ]
+     ],
+     "MOVES"
+    ]
+   ],
+   "expr": "min(sub(pdiv(EFF, max(SLACK, 0.5)), 0.5), sub(pdiv(1, max(SLACK, SLACK)), MOVES))",
+   "fit101": -0.6675836115959823,
+   "gen": 12,
+   "fit_102_103": -0.7047037952499475,
+   "kpi_102_103": [
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 102,
+     "lots": 1550,
+     "tardy": 158,
+     "tr": 160,
+     "trw": 0.56,
+     "wtard": 199107,
+     "open": 37,
+     "meanw": 8.5
+    },
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 103,
+     "lots": 1561,
+     "tardy": 152,
+     "tr": 217,
+     "trw": 2.04,
+     "wtard": 199240,
+     "open": 29,
+     "meanw": 8.14
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 102,
+     "lots": 1336,
+     "tardy": 434,
+     "tr": 714,
+     "trw": 16.38,
+     "wtard": 359770,
+     "open": 230,
+     "meanw": 11.5
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 103,
+     "lots": 1377,
+     "tardy": 377,
+     "tr": 598,
+     "trw": 14.37,
+     "wtard": 343599,
+     "open": 188,
+     "meanw": 11.24
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 102,
+     "lots": 1575,
+     "tardy": 345,
+     "tr": 125,
+     "trw": 0.89,
+     "wtard": 435328,
+     "open": 147,
+     "meanw": 14.2
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 103,
+     "lots": 1613,
+     "tardy": 307,
+     "tr": 132,
+     "trw": 0.89,
+     "wtard": 426815,
+     "open": 129,
+     "meanw": 13.21
+    }
+   ]
+  },
+  {
+   "tree": [
+    "sub",
+    [
+     "sub",
+     [
+      "pdiv",
+      "1",
+      [
+       "max",
+       "SLACK",
+       "0.5"
+      ]
+     ],
+     "MOVES"
+    ],
+    [
+     "mul",
+     [
+      "sub",
+      [
+       "mul",
+       "0.5",
+       "CONG"
+      ],
+      "SETUP"
+     ],
+     "SETUP"
+    ]
+   ],
+   "expr": "sub(sub(pdiv(1, max(SLACK, 0.5)), MOVES), mul(sub(mul(0.5, CONG), SETUP), SETUP))",
+   "fit101": -0.6010939265428291,
+   "gen": 7,
+   "fit_102_103": -0.5155637906141107,
+   "kpi_102_103": [
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 102,
+     "lots": 1555,
+     "tardy": 210,
+     "tr": 349,
+     "trw": 5.22,
+     "wtard": 195558,
+     "open": 27,
+     "meanw": 8.3
+    },
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 103,
+     "lots": 1568,
+     "tardy": 178,
+     "tr": 184,
+     "trw": 1.17,
+     "wtard": 195534,
+     "open": 18,
+     "meanw": 8.08
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 102,
+     "lots": 1358,
+     "tardy": 454,
+     "tr": 663,
+     "trw": 16.74,
+     "wtard": 347867,
+     "open": 212,
+     "meanw": 11.34
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 103,
+     "lots": 1385,
+     "tardy": 412,
+     "tr": 569,
+     "trw": 16.0,
+     "wtard": 341198,
+     "open": 182,
+     "meanw": 11.13
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 102,
+     "lots": 1564,
+     "tardy": 477,
+     "tr": 172,
+     "trw": 1.02,
+     "wtard": 433197,
+     "open": 162,
+     "meanw": 14.39
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 103,
+     "lots": 1638,
+     "tardy": 363,
+     "tr": 153,
+     "trw": 0.79,
+     "wtard": 376744,
+     "open": 65,
+     "meanw": 12.87
+    }
+   ]
+  },
+  {
+   "tree": [
+    "sub",
+    [
+     "sub",
+     [
+      "pdiv",
+      "1",
+      [
+       "max",
+       "SLACK",
+       "0.5"
+      ]
+     ],
+     "MOVES"
+    ],
+    "0.5"
+   ],
+   "expr": "sub(sub(pdiv(1, max(SLACK, 0.5)), MOVES), 0.5)",
+   "fit101": -0.5983201880848626,
+   "gen": 6,
+   "fit_102_103": -0.3540267292431205,
+   "kpi_102_103": [
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 102,
+     "lots": 1557,
+     "tardy": 284,
+     "tr": 432,
+     "trw": 8.83,
+     "wtard": 199821,
+     "open": 42,
+     "meanw": 8.35
+    },
+    {
+     "inst": "Instance_02_305jobs",
+     "seed": 103,
+     "lots": 1589,
+     "tardy": 207,
+     "tr": 197,
+     "trw": 2.34,
+     "wtard": 197174,
+     "open": 18,
+     "meanw": 7.79
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 102,
+     "lots": 1364,
+     "tardy": 447,
+     "tr": 592,
+     "trw": 14.7,
+     "wtard": 345175,
+     "open": 211,
+     "meanw": 11.13
+    },
+    {
+     "inst": "Instance_05_417jobs",
+     "seed": 103,
+     "lots": 1398,
+     "tardy": 419,
+     "tr": 523,
+     "trw": 14.09,
+     "wtard": 338906,
+     "open": 179,
+     "meanw": 11.06
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 102,
+     "lots": 1557,
+     "tardy": 497,
+     "tr": 115,
+     "trw": 0.48,
+     "wtard": 438881,
+     "open": 162,
+     "meanw": 14.47
+    },
+    {
+     "inst": "Instance_08_625jobs",
+     "seed": 103,
+     "lots": 1623,
+     "tardy": 435,
+     "tr": 169,
+     "trw": 1.34,
+     "wtard": 409981,
+     "open": 115,
+     "meanw": 13.24
+    }
+   ]
+  }
+ ]
+}

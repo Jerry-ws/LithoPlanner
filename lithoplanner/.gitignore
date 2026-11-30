@@ -1,0 +1,6 @@
+__pycache__/
+results/cache/
+small_results/cache/
+full_cp_results/cache/
+.cache/
+results_v2/plans/

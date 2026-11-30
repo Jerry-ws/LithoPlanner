@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+external/
+*_log.txt
+*stdout*.txt
+*.log
+lithoplanner/results_v3/parts_*/
+lithoplanner/results_v3/progress_*.json
+lithoplanner/results_v5/parts_*/
+lithoplanner/results_v5/progress_*.json
+lithoplanner/results_v3/plans/
