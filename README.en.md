@@ -9,11 +9,11 @@ Lithography is the bottleneck of a wafer fab. A lot can only start when it has a
 ## Method
 
 ```mermaid
-flowchart LR
-    A[WIP snapshot<br/>+ new lots<br/>+ machine downs] --> B[Planning: SA<br/>every 2 h and after a down]
-    B -- lot and reticle<br/>to scanner --> C[Dispatching: GP rule<br/>when a scanner frees up]
-    C -- next lot --> D[Scanner starts]
-    D -- actual end times --> B
+flowchart TD
+    A["WIP snapshot + new lots + machine downs"] --> B["<b>Planning: simulated annealing (SA)</b><br/>every 2 h: which scanner each lot and reticle goes to"]
+    B --> C["<b>Dispatching: GP rule</b><br/>when a scanner frees up: which lot runs next"]
+    C --> D["Scanner starts"]
+    D -. actual end times .-> B
 ```
 
 - **Planning layer**: simulated annealing (SA) assigns each lot and reticle to a scanner, keeping reticle moves low. Each move is charged as 20 minutes of lost scanner time (chosen on the dev data from 0, 2, 5, 10, 20 and 40 minutes).
