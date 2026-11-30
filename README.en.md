@@ -64,10 +64,12 @@ score = min( EFF / max(SLACK, 0.5) − 0.5 ,  1 / SLACK − MOVES )
 | ATCS (best dispatching rule) | **−16%** | **−82%** | **−70%** | +1.9% |
 | Approximation of Nexperia's current practice | **−53%** | **−73%** | **−61%** | +2.4% |
 
+Percentages: the relative change in each of the 21 pairs (same snapshot, same seed), averaged.
+
 ![Test results](docs/img/test_results.png)
 
-- The gains in tardy lots and moves hold on all 7 test snapshots.
-- Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23 % fewer of those than ATCS and 65 % fewer than the Nexperia approximation.
+- Sign test over snapshots: against ATCS, F3d wins on tardy lots, moves and move wait on all 7 snapshots (p = 0.016); lots done is 5 wins and 2 losses, not significant.
+- Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23 % fewer of those than ATCS and 65 % fewer than the Nexperia approximation (compared on means, since some pairs have zero).
 - Three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d.
 - Every simulated schedule is checked by an exact validator (no machine overlap, no reticle on two scanners at once, enough transfer time).
 
@@ -93,6 +95,7 @@ Raw data: `lithoplanner/results/sim2_test56.csv`; tests: `lithoplanner/results/t
 ## Limitations
 
 - Simulation only, and all snapshots come from one fab; noise and breakdown distributions are assumed.
+- The gain in lots done is not significant; the fair claim is that output does not get worse.
 - The Nexperia baseline is rebuilt from a published description, not the fab's actual system.
 
 ## Reproduce
