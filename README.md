@@ -4,6 +4,12 @@
 
 **F3d**：每 2 小時用最佳化決定光罩放哪台機台，機台空下來時用 GP 演化出的派工公式即時挑下一批。
 
+## 方法
+
+- **規劃層**（每 2 小時、機台故障後）：用模擬退火決定每批晶圓和光罩放在哪台機台，每次搬運當作損失 20 分鐘機台時間來計算。
+- **派工層**（機台一空下來）：只從不用搬光罩的批次裡挑；2 小時內就要遲交、而且光罩剛好閒置時才例外。
+- **派工公式**：用遺傳規劃（GP）演化出來，同時考慮離交期還剩多少時間、這台機台做得快不快、要搬幾樣東西；已經逾期的批次不會被排到最後。
+
 ## 成果
 
 在 Nexperia **真實工單資料**上做 2 天滾動模擬（含加工波動、換線延遲、機台故障），7 張測試快照 × 3 個種子：
@@ -37,3 +43,8 @@ python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img
 ```
 
 主要程式：`sim2.py`（滾動模擬與所有策略）、`gp.py`（GP 派工規則）、`lit_baselines.py`（文獻對手）、`core.py`（資料與檢查器）。
+
+## 資料來源
+
+- Deenen, P. C., Nuijten, W. P. M., & Akcay, A. (2023). Scheduling a real-world photolithography area with constraint programming. *IEEE Transactions on Semiconductor Manufacturing*.
+- 快照資料：[paatrickd/Lithography_scheduling_problem_instances](https://github.com/paatrickd/Lithography_scheduling_problem_instances)（用 `download.py` 下載，不隨本專案散布）
