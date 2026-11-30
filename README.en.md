@@ -66,7 +66,9 @@ score = min( EFF / max(SLACK, 0.5) − 0.5 ,  1 / SLACK − MOVES )
 
 Percentages: the relative change in each of the 21 pairs (same snapshot, same seed), averaged.
 
-![Test results](docs/img/test_results.png)
+![Test results](docs/img/test_results_en.png)
+
+Grey bars are common fab dispatching rules: EDD (earliest due date first), SPT (shortest processing time first), ATCS (weighs due date, processing time and setup together), plus the approximation of Nexperia's current practice.
 
 - On every one of the 7 test snapshots, F3d beats ATCS on tardy lots, moves and move wait (sign test p = 0.016, significant); lots done is better on 5 snapshots and worse on 2, not significant.
 - Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23 % fewer of those than ATCS and 65 % fewer than the Nexperia approximation (compared on means, since some pairs have zero).
@@ -105,7 +107,7 @@ pip install -r requirements.txt
 python lithoplanner/download.py              # download the public snapshots
 python -m pytest lithoplanner -q             # unit tests
 python lithoplanner/batch_sim2.py a5-test    # final test (several hours)
-python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results.png
+python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results_en.png en
 ```
 
 Main code: `sim2.py` (rolling simulation and all policies), `gp.py` (GP rules), `lit_baselines.py` (literature baselines), `core.py` (data model and validator).
