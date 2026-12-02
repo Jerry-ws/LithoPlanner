@@ -4,7 +4,9 @@
 
 Lithography is the bottleneck of a wafer fab. A lot can only start when it has a qualified scanner, its own reticle and a pod to hold the reticle. Moving a reticle to another scanner takes time, and scanners often sit idle waiting for one.
 
-**F3d**: every 2 hours an optimizer decides which scanner each reticle goes to; whenever a scanner frees up, a dispatching rule evolved by genetic programming picks the next lot.
+**F3d** is a two-layer lithography scheduler: simulated annealing assigns lots and reticles to scanners every 2 hours, and a dispatching rule evolved with genetic programming picks the next lot when a scanner is free.
+
+In rolling simulations on real Nexperia work-order data, it cut tardy lots by 16% and reticle/pod moves by 82% compared with ATCS. The gains were significant, holding on all 7 held-out test snapshots (sign test, p = 0.016), with no loss in output.
 
 ## Method
 
@@ -59,7 +61,7 @@ score = min( EFF / max(SLACK, 0.5) − 0.5 ,  1 / SLACK − MOVES )
 
 2-day rolling simulation on the 7 test snapshots (new lots keep arriving; processing-time noise, setup delays and machine downs), 3 seeds each:
 
-| F3d vs | Tardy lots | Reticle moves | Scanner idle waiting for moves | Lots done |
+| F3d vs | Tardy lots | Reticle/pod moves | Scanner idle waiting for moves | Lots done |
 |---|---|---|---|---|
 | ATCS (best dispatching rule) | **−16%** | **−82%** | **−70%** | +1.9% |
 | Approximation of Nexperia's current practice | **−53%** | **−73%** | **−61%** | +2.4% |
@@ -72,11 +74,12 @@ Gray bars are common fab dispatching rules: EDD (earliest due date first), SPT (
 
 - On every one of the 7 test snapshots, F3d beats ATCS on tardy lots, moves and move wait (sign test p = 0.016, significant); lots done is better on 5 snapshots and worse on 2, not significant.
 - Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23% fewer of those than ATCS and 65% fewer than the Nexperia approximation (compared on means, since some pairs have zero).
-- Three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d.
+- Moves: F3d wins on all 7 snapshots against every opponent (significant). Tardy lots: all 7 against SPT, the Nexperia approximation and PrioODD; 6 of 7 against EDD; 5 wins, 1 tie and 1 loss against SRP and Two-phase, so fewer on average but not significant.
+- The three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d on average. SRP and Two-phase were run with only one seed per snapshot (7 runs).
 - Every simulated schedule is checked by an exact validator (no machine overlap, no reticle on two scanners at once, enough transfer time).
 
 <details>
-<summary>Mean of every method (21 runs)</summary>
+<summary>Mean of every method (21 runs; 7 for SRP and Two-phase)</summary>
 
 | Method | Lots done | Tardy lots | Overdue unfinished | Moves | Move wait (h) |
 |---|---|---|---|---|---|
@@ -90,6 +93,8 @@ Gray bars are common fab dispatching rules: EDD (earliest due date first), SPT (
 | EDD | 1546 | 287 | 50 | 1060 | 8.2 |
 | SPT | 1598 | 549 | 236 | 698 | 8.7 |
 | Nexperia approximation | 1549 | 530 | 113 | 677 | 7.0 |
+
+SRP and Two-phase only have the 7 runs with seed 211, so their means come from a different set of scenarios than the others.
 
 Raw data: `lithoplanner/results/sim2_test56.csv`; tests: `lithoplanner/results/test56_summary.md`.
 </details>
