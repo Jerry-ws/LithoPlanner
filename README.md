@@ -115,6 +115,8 @@ python lithoplanner/batch_sim2.py a5-test    # 最終測試（數小時）
 python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results.png
 ```
 
+SA 每次規劃的計算時間上限是 10 秒（4 個搜尋平行跑），所以在不同電腦上，數字會隨速度略有不同。本專案的結果是在 Windows 11、Python 3.13、Intel i7-13620H、16 GB RAM 上跑出來的。
+
 主要程式：`sim2.py`（滾動模擬、SA 規劃與所有策略）、`gp.py`（GP 派工規則）、`lit_baselines.py`（文獻對手）、`core.py`（資料與檢查器）。
 
 ## 資料來源

@@ -115,6 +115,8 @@ python lithoplanner/batch_sim2.py a5-test    # final test (several hours)
 python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results_en.png en
 ```
 
+Each SA planning step has a 10 s time limit (4 searches in parallel), so numbers vary slightly with machine speed. The results here were run on Windows 11, Python 3.13, an Intel i7-13620H and 16 GB RAM.
+
 Main code: `sim2.py` (rolling simulation, SA planning and all policies), `gp.py` (GP rules), `lit_baselines.py` (literature baselines), `core.py` (data model and validator).
 
 ## Data source
