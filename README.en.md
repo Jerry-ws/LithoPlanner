@@ -23,7 +23,7 @@ flowchart TD
 
 ### Planning objective
 
-SA searches the lot order and machine assignment that minimize:
+SA builds full trial plans (order and scanner) and scores them with the cost below. Only the lot and reticle assignment of the best plan is kept; the dispatching layer decides the actual order:
 
 ```
 cost = 0.5 × (1 − PE) + 0.5 × tardiness + λ × moves
