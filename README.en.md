@@ -47,9 +47,9 @@ score = min( EFF / max(SLACK, 0.5) − 0.5 ,  1 / SLACK − MOVES )
 
 | Term | Meaning |
 |---|---|
-| SLACK | hours left until the due date, minus processing time; less slack means more urgent |
+| SLACK | hours left until the due date, minus processing time; less slack means more urgent and a higher score |
 | EFF | how fast this scanner is for the lot: fastest processing time ÷ this scanner's time |
-| MOVES | how many items (reticle, pod) must be moved before the lot can start |
+| MOVES | how many items (reticle, pod) must be moved before the lot can start; each move lowers the score |
 
 **One fix**: the evolved rule (F3) had the fewest tardy lots, but for an overdue lot SLACK is negative, so `1 / SLACK` gives it the lowest score and it keeps getting pushed back. Old lots piled up. F3d treats an overdue lot's slack as 8 hours and adds a bonus that grows with lateness. Tardy lots went up 8%, but old overdue lots left unfinished went down 27%. A fab cannot leave old lots behind, so F3d is the final version.
 
