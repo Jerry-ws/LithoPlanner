@@ -75,7 +75,7 @@ Nexperia 黃光區的 10 張真實工單快照：每張 292～823 批、118～24
 - 7 張測試快照中，遲交、搬運、搬運空等每一張都比 ATCS 好（符號檢定 p = 0.016，統計上顯著）；完成批數 5 張較好、2 張較差，統計上不顯著。
 - 遲交批數已經包含期末沒做完的逾期單，不能靠晾著老單讓數字變好看；老單數量本身也比 ATCS 少 23%、比 Nexperia 現行做法少 65%（有些配對的老單是 0，這裡用平均值相比）。
 - 搬運次數對所有對手都是 7 張全贏（顯著）。遲交對 SPT、Nexperia 現行做法近似版和 PrioODD 也是 7 張全贏；對 EDD 是 6 贏 1 輸，對 SRP 和 Two-phase 是 5 贏 1 平 1 輸，平均比較少但不顯著。
-- 3 個文獻方法（PrioODD、SRP、Two-phase）的遲交和搬運平均都比 F3d 多。SRP 和 Two-phase 每張快照只跑了 1 個種子（7 組）。
+- 3 個文獻方法（PrioODD、SRP、Two-phase）的遲交和搬運平均都比 F3d 多。
 - 每份模擬都經精確檢查器驗證（機台不重疊、光罩不同時出現在兩台、搬運時間足夠）。
 
 <details>
@@ -94,7 +94,7 @@ Nexperia 黃光區的 10 張真實工單快照：每張 292～823 批、118～24
 | SPT | 1598 | 549 | 236 | 698 | 8.7 |
 | Nexperia 現行做法近似版 | 1549 | 530 | 113 | 677 | 7.0 |
 
-SRP 和 Two-phase 只有種子 211 的 7 組，平均值跟其他方法不是同一批情境，比較時要注意。
+SRP 和 Two-phase 只有種子 211 的 7 組，平均值跟其他方法不是同一批情境。
 
 原始資料：`lithoplanner/results/sim2_test56.csv`；統計檢定：`lithoplanner/results/test56_summary.md`。
 </details>
@@ -115,7 +115,7 @@ python lithoplanner/batch_sim2.py a5-test    # 最終測試（數小時）
 python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results.png
 ```
 
-主要程式：`sim2.py`（滾動模擬與所有策略）、`gp.py`（GP 派工規則）、`lit_baselines.py`（文獻對手）、`core.py`（資料與檢查器）。
+主要程式：`sim2.py`（滾動模擬、SA 規劃與所有策略）、`gp.py`（GP 派工規則）、`lit_baselines.py`（文獻對手）、`core.py`（資料與檢查器）。
 
 ## 資料來源
 

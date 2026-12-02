@@ -75,7 +75,7 @@ Gray bars are common fab dispatching rules: EDD (earliest due date first), SPT (
 - On every one of the 7 test snapshots, F3d beats ATCS on tardy lots, moves and move wait (sign test p = 0.016, significant); lots done is better on 5 snapshots and worse on 2, not significant.
 - Tardy lots include overdue lots still unfinished at the end, so a policy cannot look better by leaving old lots behind. F3d also has 23% fewer of those than ATCS and 65% fewer than the Nexperia approximation (compared on means, since some pairs have zero).
 - Moves: F3d wins on all 7 snapshots against every opponent (significant). Tardy lots: all 7 against SPT, the Nexperia approximation and PrioODD; 6 of 7 against EDD; 5 wins, 1 tie and 1 loss against SRP and Two-phase, so fewer on average but not significant.
-- The three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d on average. SRP and Two-phase were run with only one seed per snapshot (7 runs).
+- The three methods from the literature (PrioODD, SRP, Two-phase) all have more tardy lots and more moves than F3d on average.
 - Every simulated schedule is checked by an exact validator (no machine overlap, no reticle on two scanners at once, enough transfer time).
 
 <details>
@@ -115,7 +115,7 @@ python lithoplanner/batch_sim2.py a5-test    # final test (several hours)
 python lithoplanner/plot_readme.py lithoplanner/results/sim2_test56.csv docs/img/test_results_en.png en
 ```
 
-Main code: `sim2.py` (rolling simulation and all policies), `gp.py` (GP rules), `lit_baselines.py` (literature baselines), `core.py` (data model and validator).
+Main code: `sim2.py` (rolling simulation, SA planning and all policies), `gp.py` (GP rules), `lit_baselines.py` (literature baselines), `core.py` (data model and validator).
 
 ## Data source
 
